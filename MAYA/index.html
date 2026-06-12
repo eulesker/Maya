@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Maya ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#121212;
+    color:white;
+    overflow-x:hidden;
+}
+
+.container{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    padding:30px;
+    text-align:center;
+}
+
+.card{
+    background:#181818;
+    width:100%;
+    max-width:420px;
+    border-radius:25px;
+    padding:25px;
+    box-shadow:0 0 30px rgba(0,0,0,.5);
+}
+
+.cover{
+    width:100%;
+    border-radius:20px;
+    margin-bottom:20px;
+}
+
+h1{
+    margin-bottom:10px;
+}
+
+.music{
+    color:#b3b3b3;
+    margin-bottom:25px;
+}
+
+.btn{
+    background:#1DB954;
+    color:white;
+    text-decoration:none;
+    padding:15px 25px;
+    border-radius:999px;
+    display:inline-block;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:scale(1.05);
+}
+
+.message{
+    max-width:700px;
+    line-height:1.8;
+    margin-top:60px;
+    padding:30px;
+    font-size:18px;
+}
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:15px;
+    width:90%;
+    max-width:1000px;
+    margin:50px auto;
+}
+
+.gallery img{
+    width:100%;
+    border-radius:20px;
+}
+
+.final{
+    margin-top:60px;
+    text-align:center;
+    padding-bottom:80px;
+}
+
+.final img{
+    width:300px;
+    max-width:90%;
+    border-radius:25px;
+    margin-bottom:20px;
+}
+
+.typewriter{
+    white-space:pre-line;
+}
+
+.flower{
+    position:fixed;
+    top:-20px;
+    animation:fall linear infinite;
+    color:#ff8fb1;
+    z-index:-1;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh);
+    }
+}
+</style>
+</head>
+<body>
+
+<div id="flowers"></div>
+
+<div class="container">
+
+<div class="card">
+
+<img
+class="cover"
+src="https://i.scdn.co/image/ab67616d0000b273d7f2c9d1eaf5b0b35f0e09d2"
+alt="Flores de Outrora">
+
+<h1>Para Maya ❤️</h1>
+
+<p class="music">
+Flores de Outrora • Raphyx
+</p>
+
+<a class="btn"
+href="https://open.spotify.com/intl-pt/track/6ahKSqtXbxGKF5UM79m4Dc"
+target="_blank">
+▶ Ouvir Música
+</a>
+
+</div>
+
+<div class="message">
+<p id="text" class="typewriter"></p>
+</div>
+
+</div>
+
+<div class="gallery">
+
+<img src="foto1.jpg.png">
+<img src="foto2.jpg.png">
+<img src="foto3.jpg.png">
+<img src="foto4.jpg.png">
+<img src="foto5.jpg.png">
+<img src="foto6.jpg.png">
+<img src="foto7.jpg.png">
+<img src="foto8.jpg.png">
+</div>
+
+<div class="final">
+
+<img src="foto4.jpg">
+
+<h2>
+Obrigado por ser a Maya. ❤️
+</h2>
+
+<br>
+
+<p>
+Feliz Dia dos Namorados.
+</p>
+
+</div>
+
+<script>
+
+const mensagem = `
+
+Maya,
+
+Feliz Dia dos Namorados, minha namorada. ❤️
+
+Eu te amo pra caramba.
+
+Nós sabemos que não temos as melhores condições,
+porém o que importa é a intenção.
+
+Pequenos detalhes constroem grandes pessoas,
+e essa é a minha forma de demonstrar
+o quanto você é importante para mim.
+
+Essa é a minha dedicação a você,
+no nosso dia...
+
+ou melhor,
+
+no nosso segundo Dia dos Namorados.
+
+Muito obrigado por ser minha parceira,
+por ser tão dedicada aos seus sonhos,
+por estar ao meu lado e,
+principalmente,
+por ser quem você é.
+
+Por ser a Maya.
+
+Eu te amo. ❤️
+
+`;
+
+let i = 0;
+
+function escrever(){
+    if(i < mensagem.length){
+        document.getElementById("text").innerHTML += mensagem.charAt(i);
+        i++;
+        setTimeout(escrever, 45);
+    }
+}
+
+escrever();
+
+for(let i=0;i<25;i++){
+
+    const flower = document.createElement("div");
+
+    flower.classList.add("flower");
+
+    flower.innerHTML = "🌸";
+
+    flower.style.left = Math.random()*100+"vw";
+
+    flower.style.animationDuration =
+        (5 + Math.random()*8)+"s";
+
+    flower.style.fontSize =
+        (15 + Math.random()*20)+"px";
+
+    document.body.appendChild(flower);
+}
+
+</script>
+
+</body>
+</html>
